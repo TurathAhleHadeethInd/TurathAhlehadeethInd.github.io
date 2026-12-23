@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تُرَاثُ عُلَمَاءِ أَهْلِ الْحَدِيثِ بِالْهِنْدِ — کتابوں کی فہرست</title>
+<meta name="description" content="تراث علماء اہل حدیث ہند کے ٹیلیگرام چینل کی کتابوں کی فہرست — موضوع کے حساب سے تلاش کریں اور کتاب ڈاؤن لوڈ کریں۔">
+<style>
+body{font-family:system-ui,sans-serif;background:#073324;color:#f5eeda;margin:0;padding:20px}
+.wrap{max-width:900px;margin:auto}
+.logo{display:block;width:180px;height:180px;border-radius:50%;margin:10px auto;object-fit:cover}
+h1{text-align:center;color:#e8b84b;font-size:30px;margin:8px 0}
+.sub{text-align:center;color:#cfe3d6;line-height:1.9}
+.join{display:block;width:fit-content;margin:16px auto;background:#e8b84b;color:#073324;font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none}
+.search{display:block;width:min(600px,92%);margin:20px auto;padding:14px;border-radius:12px;border:1px solid #2a6b4f;background:#0b4530;color:#fff;font-size:18px}
+.topics{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.topics button{background:#0b4530;color:#f5eeda;border:1px solid #e8b84b;padding:9px 18px;border-radius:999px;cursor:pointer;font-size:16px}
+.topics button.on{background:#e8b84b;color:#073324;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{background:#0b4530;border:1px solid #2a6b4f;border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;color:#fff;font-size:19px;line-height:1.7}
+.card p{margin:0 0 12px;color:#cfe3d6}
+.card a{background:#e8b84b;color:#073324;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.empty{text-align:center;color:#cfe3d6;padding:30px;line-height:2}
+footer{text-align:center;color:#9fc4ae;margin:36px 0 10px;line-height:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img class="logo" src="logo.png" alt="تراث علماء اہل حدیث ہند">
+<h1>تُرَاثُ عُلَمَاءِ أَهْلِ الْحَدِيثِ بِالْهِنْدِ</h1>
+<p class="sub">ہند کے علماءِ اہلِ حدیث کے علمی تراث کی کتابیں — موضوع چنیں یا کتاب / مصنف تلاش کریں، پھر ڈاؤن لوڈ کریں۔</p>
+<a class="join" href="https://t.me/Turathahlehadeethind">ٹیلیگرام چینل جوائن کریں</a>
+<input class="search" id="q" placeholder="کتاب یا مصنف کا نام لکھیں...">
+<div class="topics" id="topics"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">ابھی کتابوں کی فہرست شامل کی جا رہی ہے۔<br>تمام کتابیں ٹیلیگرام چینل اور سرچ بوٹ پر موجود ہیں:<br><a style="color:#e8b84b" href="https://t.me/TurathSearchBot">@TurathSearchBot</a></div>
+<footer>تراث علماء اہل حدیث ہند<br><a style="color:#e8b84b" href="https://t.me/Turathahlehadeethind">t.me/Turathahlehadeethind</a></footer>
+</div>
+<script>
+const BOOKS=[]; // کتابیں یہاں شامل ہوں گی: {title, author, topic, link}
+const TOPICS=["تمام","عقیدہ","حدیث","فقہ","تفسیر","سیرت","تجويد"];
+let topic="تمام";
+const tEl=document.getElementById('topics'),gEl=document.getElementById('grid'),qEl=document.getElementById('q'),eEl=document.getElementById('empty');
+TOPICS.forEach(t=>{const b=document.createElement('button');b.textContent=t;if(t===topic)b.className='on';b.onclick=()=>{topic=t;[...tEl.children].forEach(x=>x.classList.toggle('on',x.textContent===t));render()};tEl.appendChild(b)});
+function render(){const q=qEl.value.trim();const list=BOOKS.filter(b=>(topic==="تمام"||b.topic===topic)&&(!q||b.title.includes(q)||b.author.includes(q)));
+gEl.innerHTML=list.map(b=>`<div class="card"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><a href="${b.link}">ڈاؤن لوڈ کریں</a></div>`).join('');
+eEl.style.display=list.length?'none':'block';}
+qEl.oninput=render;render();
+</script>
+</body>
+</html>

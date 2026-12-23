@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 body{font-family:'Noto Nastaliq Urdu',system-ui,sans-serif;background:#f4f6f4;color:#1f2a24;margin:0}
 header{background:#d8e8de;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #b9d2c2}
-header .name{font-family:'Amiri',serif;font-size:34px;font-weight:700;color:#0b3d2a;line-height:1.6}
+header .name{font-family:'Amiri',serif;font-size:40px;letter-spacing:0;font-weight:700;color:#0b3d2a;line-height:1.6}
 header .tag{color:#3d5a4a;font-size:15px;line-height:2}
 header img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #0b3d2a}
 .wrap{max-width:1000px;margin:auto;padding:24px 18px 40px}
@@ -38,7 +38,7 @@ a{color:#0b3d2a}
 <header>
   <div>
     <div class="name">تُرَاثُ عُلَمَاءِ أَهْلِ الْحَدِيثِ بِالْهِنْدِ</div>
-    <div class="tag">ہند کے علماءِ اہلِ حدیث کا علمی تراث — کتابوں کی فہرست</div>
+    <div class="tag">ہندوستانی علماء کی علمی کاوشوں کا  بہترین مجموعہ</div>
   </div>
   <img src="logo.png" alt="تراث علماء اہل حدیث ہند">
 </header>
@@ -51,7 +51,15 @@ a{color:#0b3d2a}
 <div class="topics" id="topics"></div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" style="display:none">ابھی کتابوں کی فہرست شامل کی جا رہی ہے۔<br>تمام کتابیں ٹیلیگرام چینل اور سرچ بوٹ پر موجود ہیں:<br><a href="https://t.me/TurathSearchBot">@TurathSearchBot</a></div>
-<footer>تُرَاثُ عُلَمَاءِ أَهْلِ الْحَدِيثِ بِالْهِنْدِ<br><a href="https://t.me/Turathahlehadeethind">t.me/Turathahlehadeethind</a></footer>
+</div>
+<footer style="background:#d8e8de;border-top:1px solid #b9d2c2;padding:28px 20px;text-align:center">
+<img src="logo.png" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #0b3d2a">
+<div style="font-family:'Amiri',serif;font-size:26px;font-weight:700;color:#0b3d2a;line-height:1.8">تُرَاثُ عُلَمَاءِ أَهْلِ الْحَدِيثِ بِالْهِنْدِ</div>
+<p style="color:#3d5a4a;line-height:2.2;max-width:760px;margin:8px auto">ہندوستانی علماء کی علمی کاوشوں کا  بہترین مجموعہ<br>یہ ویب سائٹ ٹیلیگرام چینل «تراث علماء اہل حدیث ہند» کی کتابوں کی فہرست ہے، تاکہ ہر طالبِ علم موضوع کے حساب سے آسانی سے کتاب تلاش کر کے ڈاؤن لوڈ کر سکے۔ تمام کتابیں چینل پر موجود ہیں۔</p>
+<p style="line-height:2.2"><a href="https://t.me/Turathahlehadeethind">ٹیلیگرام چینل جوائن کریں</a> &nbsp;|&nbsp; <a href="https://t.me/TurathSearchBot">کتاب تلاش کرنے والا بوٹ</a></p>
+<p style="color:#5a7264;font-size:14px">© تُرَاثُ عُلَمَاءِ أَهْلِ الْحَدِيثِ بِالْهِنْدِ</p>
+</footer>
+<div style="display:none">
 </div>
 <script>
 const BOOKS=[];

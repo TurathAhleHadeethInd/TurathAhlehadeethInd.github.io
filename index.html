@@ -98,9 +98,13 @@ const BOOKS=[
 {title:"الرحیق المختوم",author:"صفی الرحمن مبارکپوری",topic:"سیرت",link:"https://t.me/Turathahlehadeethind"},
 {title:"ریاض الصالحین",author:"امام نووی",topic:"حدیث",link:"https://t.me/Turathahlehadeethind"},
 {title:"کتاب التجوید",author:"—",topic:"تجويد",link:"https://t.me/Turathahlehadeethind"},
-{title:"اصول فقہ",author:"—",topic:"فقہ",link:"https://t.me/Turathahlehadeethind"}
+{title:"اصول فقہ",author:"—",topic:"فقہ",link:"https://t.me/Turathahlehadeethind"},
+{title:"تاریخ اہل حدیث",author:"—",topic:"تاریخ",link:"https://t.me/Turathahlehadeethind"},
+{title:"دیوان غالب",author:"مرزا غالب",topic:"شاعری",link:"https://t.me/Turathahlehadeethind"},
+{title:"اردو نثر کے نمونے",author:"—",topic:"نثر",link:"https://t.me/Turathahlehadeethind"}
 ];
-const CATS=[["تمام","📚"],["عقیدہ","🕌"],["حدیث","📜"],["فقہ","⚖️"],["تفسیر","📖"],["سیرت","🌙"],["تجويد","🎙️"]];
+const ICONS={"تمام":"📚","عقیدہ":"🕌","حدیث":"📜","فقہ":"⚖️","تفسیر":"📖","سیرت":"🌙","تجويد":"🎙️","تاریخ":"🏛️","اردو ادب":"✒️","شاعری":"🌹","نثر":"📝","سوانح":"👤","دعا و اذکار":"🤲","اخلاق":"💎","عربی ادب":"🖋️"};
+const CATS=[["تمام","📚"],...[...new Set(BOOKS.map(b=>b.topic))].map(t=>[t,ICONS[t]||"📚"])];
 let topic="تمام";
 const cEl=document.getElementById('cats'),gEl=document.getElementById('grid'),qEl=document.getElementById('q'),eEl=document.getElementById('empty'),tEl=document.getElementById('cardTitle');
 CATS.forEach(([n,ic])=>{const d=document.createElement('div');d.className='cat'+(n===topic?' on':'');d.innerHTML=`<div class="ic">${ic}</div><div class="nm">${n}</div>`;d.onclick=()=>{topic=n;[...cEl.children].forEach(x=>x.classList.toggle('on',x.textContent.includes(n)));render()};cEl.appendChild(d)});

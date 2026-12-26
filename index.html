@@ -107,7 +107,7 @@ function matchBook(b,q){const hay=norm(b.title+" "+b.author+" "+b.topic)+" "+nor
 function render(){const q=qEl.value.trim();let list=BOOKS.filter(b=>(topic==="تمام"||b.topic===topic)&&matchBook(b,q));
 if(topic==="تمام"&&!q)list=[...list].slice(-20).reverse();
 tEl.textContent=q?"تلاش کا نتیجہ":(topic==="تمام"?"نئی کتابیں":topic);
-gEl.innerHTML=list.map(b=>`<div class="book" onclick="this.classList.toggle('open')"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><div class="opts"><a href="${b.link}">ڈاؤن لوڈ کریں</a><a href="https://t.me/Turathahlehadeethind">چینل پر دیکھیں</a></div></div>`).join('');
+gEl.innerHTML=list.map(b=>`<div class="book" onclick="this.classList.toggle('open')"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><div class="opts"><a href="${b.download||b.link}" ${b.download?'download':''}>ڈاؤن لوڈ کریں</a><a href="${b.link}">چینل پر دیکھیں</a></div></div>`).join('');
 eEl.style.display=list.length?'none':'block';}
 qEl.oninput=render;document.getElementById('searchBtn').onclick=()=>{render();qEl.blur()};qEl.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();render();qEl.blur()}};fetch('books.json').then(r=>r.json()).then(d=>{BOOKS=d;location.reload&&0;document.getElementById('cats').innerHTML='';initCats();render()}).catch(()=>render());
 </script>

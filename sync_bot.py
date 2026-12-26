@@ -17,8 +17,16 @@ for u in res.get("result",[]):
     title=parts[0]; author=parts[1] if len(parts)>1 else "—"; topic=parts[2] if len(parts)>2 else "دیگر"
     chat=post["chat"]; username=chat.get("username"); mid=post["message_id"]
     link=f"https://t.me/{username}/{mid}" if username else ""
-    if not any(b.get("link")==link for b in books):
-        books.append({"title":title,"author":author,"topic":topic,"link":link})
+    existing=[b for b in books if b.get("link")==link]
+    if existing and existing[0].get("download"): pass
+    elif True:
+        entry={"title":title,"author":author,"topic":topic,"link":link}
+        try:
+            fid=post["document"]["file_id"]; info=api("getFile",file_id=fid)
+            fp=info["result"]["file_path"]; data=urllib.request.urlopen(f"https://api.telegram.org/file/bot{TOKEN}/{fp}").read()
+            pathlib.Path("pdfs").mkdir(exist_ok=True); fn=f"pdfs/{mid}.pdf"; pathlib.Path(fn).write_bytes(data); entry["download"]=fn
+        except Exception as e: print("download fail",e)
+        (existing[0].update(entry) if existing else books.append(entry))
 books_path.write_text(json.dumps(books,ensure_ascii=False,indent=1))
 state_path.write_text(json.dumps(state))
 print(len(books))

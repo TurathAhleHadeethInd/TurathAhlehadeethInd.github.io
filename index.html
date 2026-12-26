@@ -90,27 +90,18 @@ footer{background:#2B211C!important;border-top:4px solid #C0502A!important}
 <div style="display:none">
 </div>
 <script>
-const BOOKS=[
-{title:"کتاب التوحید",author:"امام محمد بن عبدالوہاب",topic:"عقیدہ",link:"https://t.me/Turathahlehadeethind"},
-{title:"صحیح بخاری (اردو)",author:"امام بخاری",topic:"حدیث",link:"https://t.me/Turathahlehadeethind"},
-{title:"فقہ السنہ",author:"سید سابق",topic:"فقہ",link:"https://t.me/Turathahlehadeethind"},
-{title:"تفسیر احسن البیان",author:"حافظ صلاح الدین یوسف",topic:"تفسیر",link:"https://t.me/Turathahlehadeethind"},
-{title:"الرحیق المختوم",author:"صفی الرحمن مبارکپوری",topic:"سیرت",link:"https://t.me/Turathahlehadeethind"},
-{title:"ریاض الصالحین",author:"امام نووی",topic:"حدیث",link:"https://t.me/Turathahlehadeethind"},
-{title:"کتاب التجوید",author:"—",topic:"تجويد",link:"https://t.me/Turathahlehadeethind"},
-{title:"اصول فقہ",author:"—",topic:"فقہ",link:"https://t.me/Turathahlehadeethind"}
-];
+let BOOKS=[];
 const ICONS={"تمام":"📚","عقیدہ":"🕌","حدیث":"📜","فقہ":"⚖️","تفسیر":"📖","سیرت":"🌙","تجويد":"🎙️","تاریخ":"🏛️","اردو ادب":"✒️","شاعری":"🌹","نثر":"📝","سوانح":"👤","دعا و اذکار":"🤲","اخلاق":"💎","عربی ادب":"🖋️"};
 const CATS=[["تمام","📚"],...[...new Set(BOOKS.map(b=>b.topic))].map(t=>[t,ICONS[t]||"📚"])];
 let topic="تمام";
 const cEl=document.getElementById('cats'),gEl=document.getElementById('grid'),qEl=document.getElementById('q'),eEl=document.getElementById('empty'),tEl=document.getElementById('cardTitle');
-CATS.forEach(([n,ic])=>{const d=document.createElement('div');d.className='cat'+(n===topic?' on':'');d.innerHTML=`<div class="ic">${ic}</div><div class="nm">${n}</div>`;d.onclick=()=>{topic=n;[...cEl.children].forEach(x=>x.classList.toggle('on',x.textContent.includes(n)));render()};cEl.appendChild(d)});
+function initCats(){const CATS2=[['تمام','📚'],...[...new Set(BOOKS.map(b=>b.topic))].map(t=>[t,ICONS[t]||'📚'])];CATS2.forEach(([n,ic])=>{const d=document.createElement('div');d.className='cat'+(n===topic?' on':'');d.innerHTML=`<div class="ic">${ic}</div><div class="nm">${n}</div>`;d.onclick=()=>{topic=n;[...cEl.children].forEach(x=>x.classList.toggle('on',x.textContent.includes(n)));render()};cEl.appendChild(d)})} initCats();
 function render(){const q=qEl.value.trim();let list=BOOKS.filter(b=>(topic==="تمام"||b.topic===topic)&&(!q||b.title.includes(q)||b.author.includes(q)));
 if(topic==="تمام"&&!q)list=[...list].slice(-20).reverse();
 tEl.textContent=q?"تلاش کا نتیجہ":(topic==="تمام"?"نئی کتابیں":topic);
 gEl.innerHTML=list.map(b=>`<div class="book" onclick="this.classList.toggle('open')"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><div class="opts"><a href="${b.link}">ڈاؤن لوڈ کریں</a><a href="https://t.me/Turathahlehadeethind">چینل پر دیکھیں</a></div></div>`).join('');
 eEl.style.display=list.length?'none':'block';}
-qEl.oninput=render;render();
+qEl.oninput=render;fetch('books.json').then(r=>r.json()).then(d=>{BOOKS=d;location.reload&&0;document.getElementById('cats').innerHTML='';initCats();render()}).catch(()=>render());
 </script>
 </body>
 </html>

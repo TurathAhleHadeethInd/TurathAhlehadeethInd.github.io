@@ -62,7 +62,7 @@ header{background:#F3ECE4;border-bottom:3px solid #C0502A}
 .opts a:hover{background:#2B211C;transform:translateY(-2px)}
 .join{background:#C0502A;transition:.2s}.join:hover{background:#2B211C;transform:translateY(-2px)}
 footer{background:#2B211C!important;border-top:4px solid #C0502A!important}
-</style>
+body{cursor:default}.bigsearch input{cursor:text}.cat,.book,.opts a,.join{cursor:pointer}</style>
 </head>
 <body>
 <header>
@@ -97,15 +97,18 @@ let topic="تمام";
 const cEl=document.getElementById('cats'),gEl=document.getElementById('grid'),qEl=document.getElementById('q'),eEl=document.getElementById('empty'),tEl=document.getElementById('cardTitle');
 function initCats(){const CATS2=[['تمام','📚'],...[...new Set(BOOKS.map(b=>b.topic))].map(t=>[t,ICONS[t]||'📚'])];CATS2.forEach(([n,ic])=>{const d=document.createElement('div');d.className='cat'+(n===topic?' on':'');d.innerHTML=`<div class="ic">${ic}</div><div class="nm">${n}</div>`;d.onclick=()=>{topic=n;[...cEl.children].forEach(x=>x.classList.toggle('on',x.textContent.includes(n)));render()};cEl.appendChild(d)})} initCats();
 
+
+const TR={"ا":"a","آ":"aa","ب":"b","پ":"p","ت":"t","ٹ":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ڈ":"d","ذ":"z","ر":"r","ڑ":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"q","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"n","و":"o","ہ":"h","ھ":"h","ء":"","ی":"i","ے":"e","ئ":"i","ؤ":"o"};
+function roman(t){return (t||"").split("").map(c=>TR[c]!==undefined?TR[c]:c).join("")}
 function norm(t){return (t||"").toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ہ").replace(/ؤ/g,"و").replace(/ئ/g,"ی").replace(/[^a-z0-9؀-ۿ ]/g," ").replace(/\s+/g," ").trim()}
 function dist(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
-function matchBook(b,q){const hay=norm(b.title+" "+b.author+" "+b.topic);const nq=norm(q);if(!nq)return true;if(hay.includes(nq))return true;return nq.split(" ").every(w=>hay.split(" ").some(h=>h.includes(w)||w.includes(h)||dist(h,w)<= (w.length>5?2:1)))}
+function matchBook(b,q){const hay=norm(b.title+" "+b.author+" "+b.topic)+" "+norm(roman(b.title+" "+b.author+" "+b.topic));const nq=norm(q);if(!nq)return true;if(hay.includes(nq))return true;return nq.split(" ").every(w=>hay.split(" ").some(h=>h.includes(w)||w.includes(h)||dist(h,w)<= (w.length>5?2:1)))}
 function render(){const q=qEl.value.trim();let list=BOOKS.filter(b=>(topic==="تمام"||b.topic===topic)&&matchBook(b,q));
 if(topic==="تمام"&&!q)list=[...list].slice(-20).reverse();
 tEl.textContent=q?"تلاش کا نتیجہ":(topic==="تمام"?"نئی کتابیں":topic);
 gEl.innerHTML=list.map(b=>`<div class="book" onclick="this.classList.toggle('open')"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><div class="opts"><a href="${b.link}">ڈاؤن لوڈ کریں</a><a href="https://t.me/Turathahlehadeethind">چینل پر دیکھیں</a></div></div>`).join('');
 eEl.style.display=list.length?'none':'block';}
-qEl.oninput=render;fetch('books.json').then(r=>r.json()).then(d=>{BOOKS=d;location.reload&&0;document.getElementById('cats').innerHTML='';initCats();render()}).catch(()=>render());
+qEl.oninput=render;qEl.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();render();qEl.blur()}};fetch('books.json').then(r=>r.json()).then(d=>{BOOKS=d;location.reload&&0;document.getElementById('cats').innerHTML='';initCats();render()}).catch(()=>render());
 </script>
 </body>
 </html>

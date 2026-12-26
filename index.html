@@ -73,7 +73,7 @@ body{cursor:default}.bigsearch input{cursor:text}.cat,.book,.opts a,.join{cursor
   <img src="logo.png" alt="تراث علماء اہل حدیث ہند">
 </header>
 <section class="hero"><h1>جامع کتابوں کی فہرست</h1>
-<div class="bigsearch"><input id="q" placeholder="کتاب یا مصنف کا نام لکھیں..."><span>تلاش</span></div>
+<div class="bigsearch"><input id="q" placeholder="کتاب یا مصنف کا نام لکھیں..."><button type="button" id="searchBtn" style="background:#C0502A;color:#fff;padding:11px 24px;font-weight:700;border:none;cursor:pointer;font-family:inherit;font-size:16px;user-select:none;-webkit-user-select:none">تلاش</button></div>
 <p style="font-family:'Gulzar','Noto Nastaliq Urdu',serif;color:#2B211C;font-size:18px;line-height:2.2;max-width:700px;margin:8px auto">تلاش کا طریقہ: کتاب کا نام، مصنف کا نام یا موضوع لکھیں — متعلقہ کتابیں نیچے بڑے کارڈ میں آ جائیں گی، کتاب پر کلک کریں اور ڈاؤن لوڈ کریں۔</p></section>
 <div class="layout">
 <aside class="side"><h2>موضوعات</h2><div id="cats"></div></aside>
@@ -108,7 +108,7 @@ if(topic==="تمام"&&!q)list=[...list].slice(-20).reverse();
 tEl.textContent=q?"تلاش کا نتیجہ":(topic==="تمام"?"نئی کتابیں":topic);
 gEl.innerHTML=list.map(b=>`<div class="book" onclick="this.classList.toggle('open')"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><div class="opts"><a href="${b.link}">ڈاؤن لوڈ کریں</a><a href="https://t.me/Turathahlehadeethind">چینل پر دیکھیں</a></div></div>`).join('');
 eEl.style.display=list.length?'none':'block';}
-qEl.oninput=render;qEl.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();render();qEl.blur()}};fetch('books.json').then(r=>r.json()).then(d=>{BOOKS=d;location.reload&&0;document.getElementById('cats').innerHTML='';initCats();render()}).catch(()=>render());
+qEl.oninput=render;document.getElementById('searchBtn').onclick=()=>{render();qEl.blur()};qEl.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();render();qEl.blur()}};fetch('books.json').then(r=>r.json()).then(d=>{BOOKS=d;location.reload&&0;document.getElementById('cats').innerHTML='';initCats();render()}).catch(()=>render());
 </script>
 </body>
 </html>

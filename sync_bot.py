@@ -12,7 +12,8 @@ for u in res.get("result",[]):
     post=u.get("channel_post") or u.get("edited_channel_post") or {}
     cap=(post.get("caption") or "").strip()
     if not cap or not post.get("document"): continue
-    parts=[p.strip() for p in cap.split("|")]
+    import re as _re
+    parts=[p.strip() for p in _re.split(r"[|\-–—:,،/]",cap) if p.strip()]
     title=parts[0]; author=parts[1] if len(parts)>1 else "—"; topic=parts[2] if len(parts)>2 else "دیگر"
     chat=post["chat"]; username=chat.get("username"); mid=post["message_id"]
     link=f"https://t.me/{username}/{mid}" if username else ""

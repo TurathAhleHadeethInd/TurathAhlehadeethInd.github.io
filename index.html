@@ -96,7 +96,11 @@ const CATS=[["تمام","📚"],...[...new Set(BOOKS.map(b=>b.topic))].map(t=>[t
 let topic="تمام";
 const cEl=document.getElementById('cats'),gEl=document.getElementById('grid'),qEl=document.getElementById('q'),eEl=document.getElementById('empty'),tEl=document.getElementById('cardTitle');
 function initCats(){const CATS2=[['تمام','📚'],...[...new Set(BOOKS.map(b=>b.topic))].map(t=>[t,ICONS[t]||'📚'])];CATS2.forEach(([n,ic])=>{const d=document.createElement('div');d.className='cat'+(n===topic?' on':'');d.innerHTML=`<div class="ic">${ic}</div><div class="nm">${n}</div>`;d.onclick=()=>{topic=n;[...cEl.children].forEach(x=>x.classList.toggle('on',x.textContent.includes(n)));render()};cEl.appendChild(d)})} initCats();
-function render(){const q=qEl.value.trim();let list=BOOKS.filter(b=>(topic==="تمام"||b.topic===topic)&&(!q||b.title.includes(q)||b.author.includes(q)));
+
+function norm(t){return (t||"").toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ہ").replace(/ؤ/g,"و").replace(/ئ/g,"ی").replace(/[^a-z0-9؀-ۿ ]/g," ").replace(/\s+/g," ").trim()}
+function dist(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function matchBook(b,q){const hay=norm(b.title+" "+b.author+" "+b.topic);const nq=norm(q);if(!nq)return true;if(hay.includes(nq))return true;return nq.split(" ").every(w=>hay.split(" ").some(h=>h.includes(w)||w.includes(h)||dist(h,w)<= (w.length>5?2:1)))}
+function render(){const q=qEl.value.trim();let list=BOOKS.filter(b=>(topic==="تمام"||b.topic===topic)&&matchBook(b,q));
 if(topic==="تمام"&&!q)list=[...list].slice(-20).reverse();
 tEl.textContent=q?"تلاش کا نتیجہ":(topic==="تمام"?"نئی کتابیں":topic);
 gEl.innerHTML=list.map(b=>`<div class="book" onclick="this.classList.toggle('open')"><h3>${b.title}</h3><p>${b.author} — ${b.topic}</p><div class="opts"><a href="${b.link}">ڈاؤن لوڈ کریں</a><a href="https://t.me/Turathahlehadeethind">چینل پر دیکھیں</a></div></div>`).join('');
